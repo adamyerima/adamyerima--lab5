@@ -16,8 +16,25 @@ public class Enigma {
     }
 
     public String encrypt(String message) {
+        StringBuilder sb = new StringBuilder();
+        int len = message.length();
 
+        for (int i = 0; i < len; i++) {
+            char c = message.charAt(i);
+
+            int innerIndex = rotors[0].indexOf(c);
+            char outerChar1 = rotors[2].charAt(innerIndex);
+
+            int middleIndex = rotors[1].indexOf(outerChar1);
+            char finalChar = rotors[2].charAt(middleIndex);
+
+            sb.append(finalChar);
+            rotate();
+        }
+
+        return sb.toString();
     }
+
 
     public String decrypt(String message) {
 
