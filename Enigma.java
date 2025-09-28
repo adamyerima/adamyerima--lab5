@@ -37,7 +37,22 @@ public class Enigma {
 
 
     public String decrypt(String message) {
+        StringBuilder sb = new StringBuilder();
 
+        for (int i = 0; i < message.length(); i++) {
+            char c = message.charAt(i);
+
+            int outerIndex1 = rotors[2].indexOf(c);
+            char middleChar = rotors[1].charAt(outerIndex1);
+
+            int outerIndex2 = rotors[2].indexOf(middleChar);
+            char finalChar = rotors[0].charAt(outerIndex2);
+
+            sb.append(finalChar);
+            rotate();
+        }
+
+        return sb.toString();
     }
 
     private void rotate(){
