@@ -1,35 +1,28 @@
-public class Enigma{
+public class Enigma {
 
     private String rotorInit[] = {"#GNUAHOVBIPWCJQXDKRYELSZFMT",
-        "#EJOTYCHMRWAFKPUZDINSXBGLQV",
-        "#BDFHJLNPRTVXZACEGIKMOQSUWY",
-        "#NWDKHGXZVRIFJBLMAOPSCYUTQE",
-        "#TGOWHLIFMCSZYRVXQABUPEJKND"};
+            "#EJOTYCHMRWAFKPUZDINSXBGLQV",
+            "#BDFHJLNPRTVXZACEGIKMOQSUWY",
+            "#NWDKHGXZVRIFJBLMAOPSCYUTQE",
+            "#TGOWHLIFMCSZYRVXQABUPEJKND"};
 
+    private Rotor[] rotors;
 
-    private Rotor rotors[];
-        
     public Enigma(int id1, int id2, int id3, String start){
-
         rotors = new Rotor[3];
         rotors[0] = new Rotor(rotorInit[id1-1], start.charAt(0));
         rotors[1] = new Rotor(rotorInit[id2-1], start.charAt(1));
         rotors[2] = new Rotor(rotorInit[id3-1], start.charAt(2));
-        
     }
 
+    public String encrypt(String message) {
 
-    public String decrypt(String message){        
-        //TODO
     }
 
+    public String decrypt(String message) {
 
-    
-    public String encrypt(String message){
-        //TODO
     }
 
-    
     private void rotate(){
         if(rotors[0].rotate()){
             if(rotors[1].rotate()){
@@ -37,5 +30,4 @@ public class Enigma{
             }
         }
     }
-    
 }
